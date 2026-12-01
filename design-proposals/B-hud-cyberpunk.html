@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Proposition B — HUD cyberpunk</title>
+<style>
+  :root { --bg:#07080b; --panel:#0f1117; --edge:#1f2430; --y:#fcee0a; --c:#00f0ff; --m:#ff2a6d; --text:#d8dce6; --dim:#6b7285; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--text); font:13px/1.45 "Cascadia Mono", Consolas, monospace; height:100vh; display:grid; grid-template-rows:56px 1fr; overflow:hidden;
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px); }
+  .top { display:flex; align-items:center; gap:28px; padding:0 28px; border-bottom:1px solid var(--edge); }
+  .brand { color:var(--y); font-weight:700; letter-spacing:.18em; font-size:15px; }
+  .brand span { color:var(--c); }
+  .tabs a { margin-right:22px; color:var(--dim); text-transform:uppercase; letter-spacing:.12em; font-size:12px; }
+  .tabs a.on { color:var(--y); border-bottom:2px solid var(--y); padding-bottom:16px; }
+  .sys { margin-left:auto; color:var(--c); font-size:11px; letter-spacing:.1em; }
+  .wrap { display:grid; grid-template-columns:1fr 430px; overflow:hidden; }
+  .lib { padding:24px 28px; overflow:auto; }
+  .lib h1 { font-size:12px; color:var(--dim); letter-spacing:.25em; text-transform:uppercase; margin-bottom:16px; }
+  .lib h1 b { color:var(--y); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; }
+  .card { position:relative; clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px)); background:var(--edge); padding:2px; }
+  .card.sel { background:var(--y); }
+  .card img { display:block; width:100%; aspect-ratio:2/3; object-fit:cover; clip-path:inherit; filter:saturate(1.1); }
+  .card .lbl { position:absolute; left:2px; right:2px; bottom:2px; padding:22px 10px 10px; background:linear-gradient(transparent,rgba(7,8,11,.95)); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  .card .lbl i { display:block; font-style:normal; color:var(--c); font-size:10px; margin-top:2px; }
+  .det { border-left:1px solid var(--edge); background:var(--panel); padding:24px; overflow:auto; position:relative; }
+  .det::before { content:""; position:absolute; top:0; left:0; width:60px; height:3px; background:var(--y); }
+  .det small { color:var(--m); letter-spacing:.2em; font-size:10px; }
+  .det h2 { font-size:22px; color:#fff; margin:6px 0 18px; text-transform:uppercase; letter-spacing:.04em; }
+  .gauge { display:flex; align-items:center; gap:18px; padding:16px; border:1px solid var(--edge); margin-bottom:18px; }
+  .ring { width:96px; height:96px; border-radius:50%; background:conic-gradient(var(--y) 0 67%, var(--edge) 67% 100%); display:grid; place-items:center; }
+  .ring b { width:78px; height:78px; border-radius:50%; background:var(--panel); display:grid; place-items:center; font-size:26px; color:var(--y); }
+  .gauge .t { font-size:20px; color:#fff; letter-spacing:.15em; }
+  .gauge .t span { display:block; color:var(--dim); font-size:11px; letter-spacing:.08em; margin-top:4px; }
+  .stat { display:grid; grid-template-columns:48px 1fr 34px; align-items:center; gap:10px; margin-bottom:8px; font-size:11px; color:var(--dim); }
+  .seg { display:flex; gap:2px; }
+  .seg i { flex:1; height:8px; background:var(--edge); }
+  .seg i.on { background:var(--c); }
+  .rows { margin-top:18px; border-top:1px dashed var(--edge); }
+  .rows div { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--edge); }
+  .rows div span:first-child { color:var(--dim); text-transform:uppercase; font-size:11px; letter-spacing:.08em; }
+  .rows div span:last-child { color:var(--c); }
+  .btn { margin-top:20px; display:block; text-align:center; padding:12px; background:var(--y); color:#000; font-weight:700; letter-spacing:.2em; text-transform:uppercase; clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%); }
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">GSO<span>//</span>OPTIMIZER</div><div class="tabs"><a class="on">Bibliothèque</a><a>Configs</a><a>Historique</a><a>Système</a></div><div class="sys">RTX 5080 LAPTOP · 64GB · 2880×1800@120</div></div>
+<div class="wrap">
+  <section class="lib"><h1><b>40</b> titres indexés · filtre : gourmands</h1><div class="grid" id="grid"></div></section>
+  <section class="det">
+    <small>// ANALYSE TERMINÉE</small>
+    <h2>Cyberpunk 2077</h2>
+    <div class="gauge"><div class="ring"><b>67</b></div><div class="t">ÉLEVÉ<span>palier recommandé · presets jeu</span></div></div>
+    <div class="stat">GPU<div class="seg" id="g"></div>72</div>
+    <div class="stat">CPU<div class="seg" id="c"></div>88</div>
+    <div class="stat">RAM<div class="seg" id="r"></div>100</div>
+    <div class="rows">
+      <div><span>Textures</span><span>Élevé</span></div><div><span>Ombres</span><span>Élevé</span></div>
+      <div><span>Upscaling</span><span>DLSS Qualité</span></div><div><span>Ray tracing</span><span>Moyen</span></div>
+      <div><span>Cible</span><span>60 FPS</span></div>
+    </div>
+    <a class="btn">Envoyer un retour</a>
+  </section>
+</div>
+<script>
+const G=[[1091500,'Cyberpunk 2077','Élevé',1],[2358720,'Black Myth: Wukong','Moyen'],[1174180,'Red Dead Redemption 2','Élevé'],[2677660,'Indiana Jones','Élevé'],[2246340,'Monster Hunter Wilds','Moyen'],[1245620,'Elden Ring','Élevé'],[1771300,'Kingdom Come II','Ultra'],[2050650,'Resident Evil 4','Ultra'],[1086940,"Baldur's Gate 3",'Élevé'],[1643320,'S.T.A.L.K.E.R. 2','Moyen']];
+document.getElementById('grid').innerHTML=G.map(([id,n,t,s])=>`<div class="card${s?' sel':''}"><img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900.jpg" alt=""><div class="lbl">${n}<i>▸ ${t}</i></div></div>`).join('');
+const seg=(id,v)=>document.getElementById(id).innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<v/5?'on':''}"></i>`).join('');
+seg('g',72);seg('c',88);seg('r',100);
+</script>
+</body>
+</html>

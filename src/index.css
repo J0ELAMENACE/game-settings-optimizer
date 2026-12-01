@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg font-mono text-[13px] text-ink antialiased;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+}
+
+::selection {
+  @apply bg-neon text-black;
+}
+
+:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-edge;
+}
+
+@layer components {
+  .cut-corners {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .cut-corner-br {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+  .hud-label {
+    @apply text-[11px] uppercase tracking-hud text-dim;
+  }
+  .card {
+    @apply relative border border-edge bg-panel p-5;
+  }
+  .card::before {
+    content: '';
+    @apply absolute left-0 top-0 h-[2px] w-12 bg-neon;
+  }
+  .btn {
+    @apply border border-edge bg-raised px-4 py-2 text-xs uppercase tracking-[0.12em] text-ink transition hover:border-cyan hover:text-cyan disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply cut-corner-br bg-neon px-5 py-2 text-xs font-bold uppercase tracking-hud text-black transition hover:brightness-110 disabled:pointer-events-none disabled:opacity-40;
+  }
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+  .field span {
+    @apply hud-label;
+  }
+  .field input,
+  .field select {
+    @apply border border-edge bg-bg px-3 py-2 text-ink outline-none transition focus:border-cyan;
+  }
+}

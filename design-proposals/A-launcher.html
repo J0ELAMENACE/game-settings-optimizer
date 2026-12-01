@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Proposition A — Launcher</title>
+<style>
+  :root { --bg:#0e1015; --panel:#161922; --edge:#252a36; --text:#e6e8ee; --dim:#8a90a2; --accent:#4f8cff; --ok:#3ecf8e; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI", system-ui, sans-serif; height:100vh; display:flex; overflow:hidden; }
+  nav { width:68px; background:#0a0c10; border-right:1px solid var(--edge); display:flex; flex-direction:column; align-items:center; padding:18px 0; gap:10px; }
+  nav .logo { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--accent),#8b5cf6); margin-bottom:18px; }
+  nav a { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:var(--dim); font-size:18px; }
+  nav a.on { background:var(--panel); color:var(--text); box-shadow:inset 3px 0 var(--accent); }
+  main { flex:1; overflow:auto; padding:28px 32px; }
+  header { display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  h1 { font-size:22px; font-weight:600; flex:1; }
+  .search { width:340px; background:var(--panel); border:1px solid var(--edge); border-radius:10px; padding:10px 14px; color:var(--dim); }
+  .chips { display:flex; gap:8px; margin-bottom:22px; }
+  .chip { padding:6px 14px; border-radius:999px; background:var(--panel); border:1px solid var(--edge); color:var(--dim); font-size:13px; }
+  .chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:20px; }
+  .card { position:relative; border-radius:12px; overflow:hidden; background:var(--panel); transition:transform .15s; }
+  .card:hover { transform:translateY(-4px); }
+  .card img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; }
+  .card .tier { position:absolute; top:10px; right:10px; padding:3px 9px; border-radius:6px; font-size:11px; font-weight:700; backdrop-filter:blur(6px); background:rgba(10,12,16,.7); }
+  .card.sel { outline:3px solid var(--accent); }
+  .card .meta { padding:10px 12px; }
+  .card .meta b { display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card .meta span { color:var(--dim); font-size:12px; }
+  aside { width:400px; background:var(--panel); border-left:1px solid var(--edge); overflow:auto; }
+  aside .hero { height:190px; background:center/cover url(https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1091500/library_hero.jpg); position:relative; }
+  aside .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 30%,var(--panel)); }
+  aside .body { padding:0 24px 24px; margin-top:-40px; position:relative; }
+  aside h2 { font-size:24px; }
+  .tierbig { display:inline-flex; align-items:center; gap:10px; margin:12px 0 18px; padding:10px 16px; border-radius:10px; background:rgba(79,140,255,.12); color:var(--accent); font-weight:700; font-size:18px; }
+  .tierbig small { color:var(--dim); font-weight:400; font-size:13px; }
+  .bars { display:grid; gap:10px; margin-bottom:20px; }
+  .bar label { display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  .bar div { height:6px; border-radius:3px; background:var(--edge); margin-top:4px; }
+  .bar div i { display:block; height:100%; border-radius:3px; background:var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:9px 0; border-bottom:1px solid var(--edge); }
+  td:last-child { text-align:right; font-weight:600; }
+  td:first-child { color:var(--dim); }
+  .cta { margin-top:20px; width:100%; padding:12px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; font-size:14px; }
+</style>
+</head>
+<body>
+<nav><div class="logo"></div><a class="on">▦</a><a>⚙</a><a>◷</a><a>☰</a></nav>
+<main>
+  <header><h1>Bibliothèque</h1><div class="search">Rechercher un jeu…</div></header>
+  <div class="chips"><span class="chip on">Tous</span><span class="chip">Très exigeants</span><span class="chip">Ray tracing</span><span class="chip">Compétitif</span><span class="chip">Récents</span></div>
+  <div class="grid" id="grid"></div>
+</main>
+<aside>
+  <div class="hero"></div>
+  <div class="body">
+    <h2>Cyberpunk 2077</h2>
+    <div class="tierbig">Élevé <small>score 67 / 100 · Portable gaming</small></div>
+    <div class="bars">
+      <div class="bar"><label><span>GPU · RTX 5080 Laptop</span><span>72</span></label><div><i style="width:72%"></i></div></div>
+      <div class="bar"><label><span>CPU · Ryzen AI 9 HX 370</span><span>88</span></label><div><i style="width:88%"></i></div></div>
+      <div class="bar"><label><span>RAM · 64 Go</span><span>100</span></label><div><i style="width:100%"></i></div></div>
+    </div>
+    <table>
+      <tr><td>Textures</td><td>Élevé</td></tr><tr><td>Ombres</td><td>Élevé</td></tr>
+      <tr><td>Upscaling</td><td>DLSS Qualité</td></tr><tr><td>Ray tracing</td><td>Moyen</td></tr>
+      <tr><td>Objectif FPS</td><td>60 FPS</td></tr>
+    </table>
+    <button class="cta">Donner un retour après session</button>
+  </div>
+</aside>
+<script>
+const G=[[1091500,'Cyberpunk 2077','Élevé',1],[2358720,'Black Myth: Wukong','Moyen'],[1174180,'Red Dead Redemption 2','Élevé'],[2677660,'Indiana Jones et le Cercle Ancien','Élevé'],[2246340,'Monster Hunter Wilds','Moyen'],[1245620,'Elden Ring','Élevé'],[1771300,'Kingdom Come: Deliverance II','Ultra'],[2050650,'Resident Evil 4','Ultra'],[1086940,"Baldur's Gate 3",'Élevé'],[1643320,'S.T.A.L.K.E.R. 2','Moyen']];
+document.getElementById('grid').innerHTML=G.map(([id,n,t,s])=>`<div class="card${s?' sel':''}"><img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900.jpg" alt=""><span class="tier">${t}</span><div class="meta"><b>${n}</b><span>Presets détaillés</span></div></div>`).join('');
+</script>
+</body>
+</html>

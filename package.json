@@ -1,0 +1,60 @@
+{
+  "name": "game-settings-optimizer",
+  "version": "0.2.0",
+  "description": "Recommande les réglages de jeu optimaux selon la config PC",
+  "main": "electron/main.cjs",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dist:win": "vite build && electron-builder --win"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "fuse.js": "^7.0.0",
+    "systeminformation": "^5.23.5"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^1.8.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^44.11.6",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.louis.gamesettingsoptimizer",
+    "productName": "Game Settings Optimizer",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "npmRebuild": false,
+    "afterPack": "scripts/after-pack.cjs",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "shared/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

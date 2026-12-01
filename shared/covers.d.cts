@@ -1,0 +1,11 @@
+export const COVER_HOST: string;
+export const MAX_COVER_BYTES: number;
+export const MIN_COVER_BYTES: number;
+export const ASSETS_API_HOST: string;
+export function assetsApiUrl(appid: number): string;
+export function capsuleUrlFrom(appid: number, payload: unknown): string | null;
+export function parseAppid(raw: unknown): number | null;
+export function steamCoverUrl(appid: number): string;
+export function coverFile(dir: string, appid: unknown): string | null;
+export function imageTypeOf(contentType: unknown): 'image/jpeg' | 'image/png' | null;
+export function sniffImageType(buf: Buffer): 'image/jpeg' | 'image/png' | null;

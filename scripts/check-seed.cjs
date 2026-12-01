@@ -1,0 +1,21 @@
+const path = require('node:path');
+const os = require('node:os');
+const fs = require('node:fs');
+const { openDb } = require('../electron/db.cjs');
+const { seed } = require('../electron/seed.cjs');
+const { createGamesRepo } = require('../electron/games-repo.cjs');
+
+const db = openDb(path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gso-')), 'test.db'));
+seed(db);
+seed(db);
+const games = db.prepare('SELECT COUNT(*) FROM games').pluck().get();
+const presets = db.prepare('SELECT COUNT(*) FROM game_presets').pluck().get();
+const repo = createGamesRepo(db);
+const hit = repo.searchLocal('witcher')[0];
+const fullLibrary = repo.searchLocal('').length;
+const steam = db.prepare("SELECT steam_appid FROM games WHERE slug='cyberpunk-2077'").pluck().get();
+const noSteam = db.prepare("SELECT steam_appid FROM games WHERE slug='valorant'").pluck().get();
+const { GAMES } = require('../shared/seed-games.cjs');
+const ok = GAMES.length >= 46 && games === GAMES.length && fullLibrary === GAMES.length && presets === GAMES.length * 4 && hit && hit.has_presets === true && steam === 1091500 && noSteam === null && hit.steam_appid === 292030;
+process.stdout.write(JSON.stringify({ games, presets, hit: hit && hit.name, ok }) + '\n');
+process.exit(ok ? 0 : 1);
