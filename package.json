@@ -4,6 +4,7 @@
   "description": "Recommande les réglages de jeu optimaux selon la config PC",
   "main": "electron/main.cjs",
   "private": true,
+  "license": "CC-BY-NC-4.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/J0ELAMENACE/game-settings-optimizer.git"

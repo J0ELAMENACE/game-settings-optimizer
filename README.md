@@ -68,4 +68,4 @@ Le moteur (`shared/engine.cjs`) calcule un score à partir des performances GPU,
 
 ## Licence
 
-À définir.
+[CC BY-NC 4.0](LICENSE) — usage non commercial, attribution à J0ELAMENACE.
