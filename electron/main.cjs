@@ -4,6 +4,8 @@ const { DEV_URL, INDEX_FILE, isAppUrl } = require('./app-url.cjs');
 const { createCoverCache, registerCoverScheme, handleCoverProtocol } = require('./cover-cache.cjs');
 
 registerCoverScheme(protocol);
+// Regroupe la fenêtre sous l'icône de l'app dans la barre des tâches (et non sous celle d'Electron).
+app.setAppUserModelId('com.louis.gamesettingsoptimizer');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -13,6 +15,7 @@ function createWindow() {
     minHeight: 640,
     backgroundColor: '#0b0d12',
     autoHideMenuBar: true,
+    icon: path.join(__dirname, 'icon.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,

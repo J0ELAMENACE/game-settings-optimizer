@@ -1,3 +1,5 @@
+<p align="center"><img src="build/icon.png" width="128" alt="Logo"></p>
+
 # Game Settings Optimizer
 
 Application de bureau Windows qui recommande les réglages graphiques optimaux d'un jeu selon la configuration du PC, la résolution et les FPS visés.
@@ -17,11 +19,16 @@ Application de bureau Windows qui recommande les réglages graphiques optimaux d
 
 ## Installation (utilisateur)
 
-Télécharger `Game Settings Optimizer Setup x.y.z.exe` depuis les [Releases](../../releases) et l'exécuter.
+Télécharger `Game Settings Optimizer Setup x.y.z.exe` depuis les [Releases](https://github.com/J0ELAMENACE/game-settings-optimizer/releases/latest) et l'exécuter.
 
 > L'installateur n'est pas signé : Windows SmartScreen peut afficher un avertissement (« Informations complémentaires » → « Exécuter quand même »).
 
 ## Compiler depuis les sources
+
+```powershell
+git clone https://github.com/J0ELAMENACE/game-settings-optimizer.git
+cd game-settings-optimizer
+```
 
 Prérequis : Windows 10/11 x64, [Node.js 22 LTS](https://nodejs.org) (Node 20 fonctionne, le script contourne la limite d'Electron).
 
